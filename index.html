@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareFlow – Hospital Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+   <link rel="stylesheet" href="css/style.css">
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+  </head>
+  <body>
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" /><path d="m6 6 12 12" /><line x1="12" y1="4" x2="12" y2="20" /><line x1="4" y1="12" x2="20" y2="12" />
+          </svg>
+        </span>
+        <div class="logo-text">
+          <h1>CareFlow</h1>
+          <p>Hospital Management System</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1" /><rect x="14" y="3" width="7" height="5" rx="1" /><rect x="14" y="12" width="7" height="9" rx="1" /><rect x="3" y="16" width="7" height="5" rx="1" /></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="registration">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><line x1="19" y1="8" x2="19" y2="14" /><line x1="22" y1="11" x2="16" y2="11" /></svg>
+          <span>Patient Registration</span>
+        </button>
+        <button class="nav-item" data-page="tokens">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /><path d="M13 5v2" /><path d="M13 17v2" /><path d="M13 11v2" /></svg>
+          <span>Token Management</span>
+        </button>
+        <button class="nav-item" data-page="doctor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A6.3 6.3 0 0 0 2 8c0 2.5 1.4 4.7 3.5 5.9V20a2 2 0 0 0 4 0v-6.1A6.3 6.3 0 0 0 12 8a6.3 6.3 0 0 0-2.8-5.7" /><path d="M18.5 2a5.5 5.5 0 0 0-2.2 10.5V20a2 2 0 0 0 4 0v-7.5A5.5 5.5 0 0 0 18.5 2" /></svg>
+          <span>Doctor Panel</span>
+        </button>
+        <button class="nav-item" data-page="records">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /><path d="M16 13H8" /><path d="M16 17H8" /><path d="M10 9H8" /></svg>
+          <span>Patient Records</span>
+        </button>
+        <button class="nav-item" data-page="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" /></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-outline" id="clear-data-btn" type="button">Clear All Data</button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- ===================== MAIN LAYOUT ===================== -->
+    <div class="main-wrapper">
+      <!-- Top navigation -->
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
+        </button>
+
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+          <input type="text" id="global-search" placeholder="Search by patient name or token..." autocomplete="off" />
+        </div>
+
+        <span class="current-date" id="current-date"></span>
+
+        <button class="icon-btn" id="notifications-btn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" /></svg>
+          <span class="badge" id="notification-count" hidden>0</span>
+        </button>
+
+        <div class="admin-profile">
+          <span class="avatar">AD</span>
+          <div class="profile-text">
+            <strong>Admin</strong>
+            <small>Front Desk</small>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-container">
+        <!-- ===================== DASHBOARD ===================== -->
+        <section class="page active" id="page-dashboard">
+          <div class="page-header">
+            <div>
+              <h2>Dashboard</h2>
+              <p>Live overview of today's hospital queue.</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M19 8v6" /><path d="M22 11h-6" /></svg></div>
+              <div class="stat-info"><span class="stat-value" id="stat-total">0</span><span class="stat-label">Total Patients</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></div>
+              <div class="stat-info"><span class="stat-value" id="stat-waiting">0</span><span class="stat-label">Waiting Patients</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg></div>
+              <div class="stat-info"><span class="stat-value" id="stat-emergency">0</span><span class="stat-label">Emergency Patients</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg></div>
+              <div class="stat-info"><span class="stat-value" id="stat-completed">0</span><span class="stat-label">Completed Checkups</span></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel serving-panel">
+              <div class="panel-header">
+                <h3>Currently Serving</h3>
+                <span class="panel-tag">Live</span>
+              </div>
+              <div class="serving-body" id="serving-body">
+                <span class="serving-token" id="serving-token">--</span>
+                <span class="serving-name" id="serving-name">No patient being served</span>
+                <span class="serving-meta" id="serving-meta">Queue is idle</span>
+              </div>
+              <div class="serving-actions">
+                <button class="btn btn-primary" id="dash-call-next" type="button">Call Next Patient</button>
+                <button class="btn btn-outline" id="dash-complete" type="button">Complete Checkup</button>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Patient Statistics</h3>
+                <span class="panel-tag subtle">Last 7 days</span>
+              </div>
+              <div class="bar-chart" id="bar-chart" aria-label="Patients per day bar chart"></div>
+              <div class="chart-labels" id="chart-labels"></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid two-col">
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Emergency Queue</h3>
+                <span class="panel-tag danger-tag" id="emergency-count">0 waiting</span>
+              </div>
+              <div class="mini-queue" id="emergency-queue"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Normal Queue</h3>
+                <span class="panel-tag subtle" id="normal-count">0 waiting</span>
+              </div>
+              <div class="mini-queue" id="normal-queue"></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid two-col">
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Recent Registrations</h3>
+                <span class="panel-tag subtle">Today</span>
+              </div>
+              <div class="mini-queue" id="recent-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Quick Actions</h3>
+              </div>
+              <div class="quick-actions">
+                <button class="quick-action" data-page="registration" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><line x1="19" y1="8" x2="19" y2="14" /><line x1="22" y1="11" x2="16" y2="11" /></svg>
+                  <span>New Patient Token</span>
+                </button>
+                <button class="quick-action" id="qa-call-next" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3" /></svg>
+                  <span>Call Next Patient</span>
+                </button>
+                <button class="quick-action" data-page="tokens" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /></svg>
+                  <span>View Token Queue</span>
+                </button>
+                <button class="quick-action" data-page="records" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /></svg>
+                  <span>Patient Records</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================== REGISTRATION ===================== -->
+        <section class="page" id="page-registration">
+          <div class="page-header">
+            <div>
+              <h2>Patient Registration</h2>
+              <p>Register a new patient and generate a queue token.</p>
+            </div>
+          </div>
+
+          <div class="form-layout">
+            <form class="panel form-panel" id="registration-form" novalidate>
+              <div class="form-grid">
+                <div class="field span-2">
+                  <label for="pat-name">Patient Full Name</label>
+                  <input type="text" id="pat-name" placeholder="e.g. Ayesha Khan" required />
+                </div>
+                <div class="field">
+                  <label for="pat-age">Age</label>
+                  <input type="number" id="pat-age" min="0" max="120" placeholder="e.g. 34" required />
+                </div>
+                <div class="field">
+                  <label for="pat-gender">Gender</label>
+                  <select id="pat-gender" required>
+                    <option value="" selected disabled>Select gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pat-phone">Phone Number</label>
+                  <input type="tel" id="pat-phone" placeholder="e.g. 0300-1234567" required />
+                </div>
+                <div class="field">
+                  <label for="pat-department">Department</label>
+                  <select id="pat-department" required></select>
+                </div>
+                <div class="field">
+                  <label for="pat-doctor">Doctor</label>
+                  <select id="pat-doctor" required></select>
+                </div>
+                <div class="field">
+                  <label>Patient Type</label>
+                  <div class="type-toggle">
+                    <label class="type-option"><input type="radio" name="pat-type" value="normal" checked /><span>Normal</span></label>
+                    <label class="type-option emergency"><input type="radio" name="pat-type" value="emergency" /><span>Emergency</span></label>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-lg" type="submit">Generate Token</button>
+            </form>
+
+            <aside class="panel token-preview">
+              <div class="panel-header"><h3>Token Preview</h3></div>
+              <div class="token-card">
+                <span class="token-label">Token Number</span>
+                <span class="token-number" id="preview-token">--</span>
+                <span class="token-name" id="preview-name">Awaiting registration</span>
+                <span class="token-type" id="preview-type">NORMAL</span>
+              </div>
+              <p class="preview-note">Token numbers are generated per department and reset each day. Emergency patients are always served first.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===================== TOKEN MANAGEMENT ===================== -->
+        <section class="page" id="page-tokens">
+          <div class="page-header">
+            <div>
+              <h2>Token Management</h2>
+              <p>Live queue of all registered tokens for today.</p>
+            </div>
+          </div>
+
+          <article class="panel">
+            <div class="table-toolbar">
+              <div class="table-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                <input type="text" id="token-search" placeholder="Search name, token or department..." />
+              </div>
+              <select id="token-filter-type">
+                <option value="all">All Types</option>
+                <option value="normal">Normal</option>
+                <option value="emergency">Emergency</option>
+              </select>
+              <select id="token-filter-status">
+                <option value="all">All Statuses</option>
+                <option value="waiting">Waiting</option>
+                <option value="serving">Serving</option>
+                <option value="completed">Completed</option>
+              </select>
+              <button class="btn btn-ghost" id="token-reset" type="button">Reset</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="sortable" data-sort="token">Token</th>
+                    <th class="sortable" data-sort="name">Patient Name</th>
+                    <th class="sortable" data-sort="age">Age</th>
+                    <th class="sortable" data-sort="department">Department</th>
+                    <th class="sortable" data-sort="type">Type</th>
+                    <th class="sortable" data-sort="time">Registered</th>
+                    <th class="sortable" data-sort="status">Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="token-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================== DOCTOR PANEL ===================== -->
+        <section class="page" id="page-doctor">
+          <div class="page-header">
+            <div>
+              <h2>Doctor Panel</h2>
+              <p>Serve the queue: call patients and complete checkups.</p>
+            </div>
+            <div class="panel-tag subtle">Dr. Sarah Ahmed — General Medicine</div>
+          </div>
+
+          <div class="doctor-grid">
+            <article class="panel serving-panel doctor-serving">
+              <div class="panel-header">
+                <h3>Currently Serving</h3>
+                <span class="panel-tag">Consulting</span>
+              </div>
+              <div class="serving-body large">
+                <span class="serving-token" id="doctor-token">--</span>
+                <span class="serving-name" id="doctor-name">No patient in room</span>
+                <span class="serving-meta" id="doctor-meta">Press "Call Next Patient" to start</span>
+              </div>
+              <div class="patient-details" id="doctor-details" hidden>
+                <h4>Patient Details</h4>
+                <div class="detail-grid" id="doctor-detail-grid"></div>
+              </div>
+              <div class="serving-actions">
+                <button class="btn btn-primary" id="doctor-call-next" type="button">Next Patient</button>
+                <button class="btn btn-success" id="doctor-complete" type="button">Complete Checkup</button>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Waiting Patient List</h3>
+                <span class="panel-tag subtle" id="doctor-waiting-count">0 waiting</span>
+              </div>
+              <div class="mini-queue" id="doctor-waiting-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================== PATIENT RECORDS ===================== -->
+        <section class="page" id="page-records">
+          <div class="page-header">
+            <div>
+              <h2>Patient Records</h2>
+              <p>Browse every registered patient and their visit history.</p>
+            </div>
+          </div>
+
+          <article class="panel">
+            <div class="table-toolbar">
+              <div class="table-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                <input type="text" id="records-search" placeholder="Search by name or token..." />
+              </div>
+              <select id="records-filter-status">
+                <option value="all">All Statuses</option>
+                <option value="waiting">Waiting</option>
+                <option value="serving">Serving</option>
+                <option value="completed">Completed</option>
+              </select>
+              <input type="date" id="records-date" class="date-input" />
+              <button class="btn btn-ghost" id="records-reset" type="button">Reset</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Token</th>
+                    <th>Patient Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Department</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="records-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================== SETTINGS ===================== -->
+        <section class="page" id="page-settings">
+          <div class="page-header">
+            <div>
+              <h2>Settings</h2>
+              <p>Demonstration options for the frontend prototype.</p>
+            </div>
+          </div>
+
+          <div class="dashboard-grid two-col">
+            <article class="panel">
+              <div class="panel-header"><h3>Data &amp; Storage</h3></div>
+              <p class="settings-note">All registrations are stored locally in your browser, so the queue survives a page refresh. Use the actions below to manage demonstration data.</p>
+              <div class="serving-actions">
+                <button class="btn btn-outline" id="settings-seed" type="button">Load Sample Patients</button>
+                <button class="btn btn-outline" id="settings-clear" type="button">Clear All Data</button>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header"><h3>About This Project</h3></div>
+              <p class="settings-note">This is the frontend demonstration of the <strong>Hospital Token Management System</strong>. Queue ordering shown here is a simplified preview — the actual patient queue is handled by a <strong>C++ DSA implementation</strong> (queue data structures) in the next phase of the project, together with a Flask/SQLite backend. This page intentionally does not simulate those algorithms.</p>
+              <ul class="about-list">
+                <li>Phase 1 — Frontend UI (this prototype)</li>
+                <li>Phase 2 — Flask + SQLite backend</li>
+                <li>Phase 3 — C++ DSA queue engine integration</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ===================== SHARED UI ===================== -->
+    <div class="notification-dropdown" id="notification-dropdown" hidden>
+      <div class="dropdown-header">
+        <h4>Notifications</h4>
+        <button class="btn-ghost small" id="clear-notifications" type="button">Clear all</button>
+      </div>
+      <div id="notification-list" class="notification-list"></div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <div class="modal-overlay" id="modal-overlay" hidden>
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h3 id="modal-title">Patient Details</h3>
+          <button class="icon-btn" id="modal-close" aria-label="Close dialog">&times;</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
